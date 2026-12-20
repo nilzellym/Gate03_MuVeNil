@@ -1,0 +1,393 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/DMSans_400Regular.woff") format("woff");
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/DMSans_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Fraunces;
+  src: url("assets/Fraunces_700Bold.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Caveat;
+  src: url("assets/Caveat.woff") format("woff");
+  font-weight: 700;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+/* Warm travel paper: a sand base with soft glows in the three game colors. */
+html {
+  min-height: 100%;
+  background-color: #efe5d2;
+  background-image:
+    radial-gradient(ellipse 60% 45% at 0% 0%, #164b3326, transparent 70%),
+    radial-gradient(ellipse 55% 45% at 100% 18%, #9e1b321c, transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, #f4c43030, transparent 70%),
+    linear-gradient(180deg, #f3ebdb, #ebdfc8);
+}
+:root {
+  --ink: #20372f;
+  --paper: #fffcf5;
+  --muted: #4a544f;
+  --rust: #a3452c;
+}
+body {
+  width: min(89%, 1140px);
+  margin: auto;
+  padding: clamp(44px, 7vh, 100px) 0 22px;
+  color: var(--ink);
+  font: 1.05rem/1.5 "DM Sans", Arial, sans-serif;
+}
+h1, h2, p, ul, figure { margin: 0; }
+h1, h2 { font: 700 1.8rem/1.12 Fraunces, Georgia, serif; }
+a { color: inherit; text-decoration: none; }
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button, .play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  gap: 9px;
+  font-weight: 700;
+}
+button, a { touch-action: manipulation; }
+:focus-visible { outline: 3px solid var(--rust); outline-offset: 5px; }
+.icons { position: absolute; width: 0; height: 0; overflow: hidden; }
+.icon {
+  width: 22px;
+  height: 22px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.flag { width: 22px; height: 16px; flex: none; }
+
+/* Our class project */
+header, .title, .tools, .action {
+  display: flex;
+  align-items: center;
+}
+header { justify-content: space-between; gap: 15px; }
+h1 {
+  font-size: clamp(3.4rem, 6.1vw, 5.2rem);
+  line-height: 1;
+  letter-spacing: -.055em;
+  white-space: nowrap;
+}
+.route {
+  width: clamp(90px, 11vw, 150px);
+  transform: rotate(-4deg);
+  margin-left: 18px;
+  fill: none;
+  stroke: var(--rust);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+.tools { gap: clamp(18px, 2.5vw, 35px); font-size: 1rem; }
+#passport {
+  padding: 0 15px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  min-height: 46px;
+}
+#visit-count {
+  padding-left: 11px;
+  margin-left: 2px;
+  border-left: 1px solid #9fa59f;
+  font-variant-numeric: tabular-nums;
+}
+#random:hover { color: var(--rust); }
+#passport:hover { background: #fffaf080; }
+.intro { margin: 14px 0 0; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--muted); }
+.about { margin-top: 4px; font-size: .98rem; color: #6a6f66; }
+
+/* Three prints, with the original photos and a little paper tape. */
+.games {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(26px, 3.2vw, 46px);
+  margin-top: clamp(52px, 7.5vh, 88px);
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-radius: 2px;
+  scroll-margin-block: 35px 75px;
+}
+/* Each game has one color for its tape, button and passport stamp. */
+.brazil { --tilt: -2deg;   --accent: #164b33; --label: #fff; }
+.latvia { --tilt: 1.45deg; --accent: #9e1b32; --label: #fff; }
+.tour   { --tilt: -1deg;   --accent: #f4c430; --label: var(--ink); }
+figure {
+  position: relative;
+  padding: 11px 11px 0;
+  background: #fffefa;
+  box-shadow: 0 1px 2px #38261224, 1px 5px 9px #43351616;
+  transform: rotate(var(--tilt));
+  transition: transform .24s ease;
+}
+figure::before {
+  content: "";
+  position: absolute;
+  top: -13px;
+  left: 32%;
+  width: 34%;
+  height: clamp(22px, 2vw, 29px);
+  opacity: .39;
+  background: var(--accent);
+  transform: rotate(-4deg);
+  clip-path: polygon(0 0, 100% 1%, 98% 20%, 100% 41%, 98% 64%, 100% 83%, 98% 100%, 0 98%, 2% 74%, 0 54%, 2% 27%);
+}
+.latvia figure::before { left: 34%; transform: rotate(4deg); }
+.tour figure::before { left: 30%; transform: rotate(-1.5deg); }
+figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1800 / 1232;
+  object-fit: cover;
+}
+.brazil figure img { object-position: 50% 59%; }
+.latvia figure img { object-position: 50% 60%; }
+.tour figure img { object-position: 50% 53%; }
+figcaption {
+  font: 700 clamp(1.45rem, 2.12vw, 1.85rem)/1.78 Caveat, cursive;
+  text-align: center;
+  color: #2e393d;
+}
+.card h2 {
+  margin: clamp(26px, 3.5vh, 38px) 0 9px;
+  font-size: clamp(1.21rem, 1.97vw, 1.65rem);
+  letter-spacing: -.037em;
+}
+.card p { color: var(--muted); margin-bottom: 20px; }
+.card .tag {
+  margin: clamp(24px, 3.2vh, 34px) 0 0;
+  font-size: .78rem;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: #7a6f5c;
+}
+.card .tag + h2 { margin-top: 4px; }
+/* A small ink stamp on the photo once the game has been played. */
+.brazil { --ink-stamp: #164b33; }
+.latvia { --ink-stamp: #9e1b32; }
+.tour   { --ink-stamp: #8a6400; }
+.card.stamped figure::after {
+  content: "Stamped";
+  position: absolute;
+  top: 22px;
+  right: 18px;
+  padding: 3px 9px;
+  border: 2px solid var(--ink-stamp);
+  border-radius: 4px;
+  color: var(--ink-stamp);
+  background: #fffdf6d9;
+  font: 700 .72rem/1.3 "DM Sans", sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  transform: rotate(8deg);
+  opacity: .9;
+}
+.action { margin-top: auto; gap: 17px; }
+.author { font: italic 1.05rem/1.4 Georgia, serif; color: var(--muted); }
+/* Play button as a boarding ticket: notched sides and a dashed tear line. */
+.play {
+  position: relative;
+  padding: 0 26px 0 24px;
+  min-height: 48px;
+  border-radius: 5px;
+  color: var(--label, white);
+  background: var(--accent, #244b3d);
+  font-size: .95rem;
+  letter-spacing: .03em;
+  -webkit-mask:
+    radial-gradient(circle 6px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 6px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+          mask:
+    radial-gradient(circle 6px at 0 50%, transparent 97%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle 6px at 100% 50%, transparent 97%, #000) right / 51% 100% no-repeat;
+  transition: transform .18s ease, filter .18s ease;
+}
+.play::before {
+  content: "";
+  position: absolute;
+  inset: 5px 12px;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+  opacity: .45;
+  pointer-events: none;
+}
+.play .icon { width: 15px; height: 15px; }
+@media (hover: hover) {
+  .card:hover figure { transform: translateY(-5px) rotate(0); }
+  .card:hover .play { transform: translateY(-2px); filter: brightness(1.08); }
+}
+.card:active .play { transform: translateY(1px); }
+.card.chosen figure { transform: translateY(-5px); }
+.card.chosen .play { transform: translateY(-2px); filter: brightness(1.08); }
+footer {
+  margin-top: clamp(48px, 8vh, 96px);
+  padding: 0 0 6px;
+  color: #505b56;
+  font-size: .92rem;
+}
+.footer-legal {
+  text-align: center;
+  color: #6b736e;
+  font-size: .82rem;
+  letter-spacing: .02em;
+}
+/* Passport */
+dialog {
+  width: min(440px, 92vw);
+  border: none;
+  border-radius: 8px;
+  padding: 34px 28px 28px;
+  box-shadow: 0 12px 70px #132f4d45;
+  background: var(--paper);
+  color: inherit;
+}
+dialog::backdrop { background: #25342fa3; }
+dialog p { color: #4c564f; margin: 10px 0 20px; }
+.dismiss {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  font: 1.8rem/1 "DM Sans", sans-serif;
+  border-radius: 50%;
+}
+.dismiss:hover { background: #14354a10; }
+#travel-log { text-align: center; }
+#travel-log > .icon { width: 38px; height: 38px; color: var(--ink); margin-bottom: 9px; }
+.stamps { padding: 0; text-align: left; }
+.stamps li {
+  border-top: 1px dashed #9fadb4;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  font-weight: 700;
+  padding: 16px 0;
+}
+.stamps small { margin-left: auto; font-size: .9rem; color: #4b5e69; font-weight: 400; }
+.visited small {
+  color: var(--label);
+  background: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  font-weight: 700;
+  transform: rotate(-6deg);
+  padding: 2px 9px;
+  border: 2px solid var(--accent);
+  border-radius: 5px;
+}
+#toast:not(:empty) {
+  position: fixed;
+  inset: auto 0 24px;
+  width: fit-content;
+  margin: auto;
+  max-width: 90%;
+  padding: 12px 20px;
+  border-radius: 6px;
+  color: white;
+  background: var(--ink);
+  box-shadow: 0 5px 14px #102f4933;
+  pointer-events: none;
+  text-align: center;
+}
+
+@media (min-width: 861px) and (max-height: 780px) {
+  body { padding-top: 30px; }
+  h1 { font-size: 4rem; }
+  .intro { margin-top: 10px; }
+  .games { margin-top: 45px; }
+  .card h2 { margin-top: 24px; }
+  footer { margin-top: 34px; }
+}
+@media (min-width: 861px) and (max-width: 1040px) {
+  body { width: 92%; font-size: 1rem; }
+  .games { gap: 24px; }
+  .card h2 { font-size: 2.06vw; }
+  figure { padding: 8px 8px 0; }
+  .action { gap: 12px; }
+  .play { padding-inline: 16px; }
+  .author { font-size: 1rem; }
+}
+@media (max-width: 860px) {
+  body { width: min(88%, 540px); padding-top: 26px; }
+  header { flex-direction: column-reverse; gap: 26px; align-items: flex-start; }
+  .tools { justify-content: space-between; width: 100%; }
+  h1 { font-size: clamp(3.35rem, 13vw, 4.25rem); }
+  .route { width: 27%; margin-left: 14px; }
+  .title { width: 100%; }
+  .games { grid-template-columns: minmax(0, 1fr); gap: 58px; margin-top: 44px; }
+  .card h2 { font-size: clamp(1.28rem, 5.9vw, 1.72rem); margin-top: 24px; }
+  .card .tag { margin-top: 24px; }
+  .card p { margin-bottom: 16px; }
+  figcaption { font-size: 1.7rem; }
+  .intro { margin-top: 10px; }
+  footer { margin-top: 48px; }
+}
+@media (max-width: 400px) {
+  body { width: 89%; padding-top: 17px; }
+  .tools { gap: 8px; font-size: .925rem; }
+  .tools button { gap: 7px; }
+  #passport { padding-inline: 10px; }
+  #visit-count { padding-left: 7px; }
+  .icon { width: 19px; height: 19px; }
+  figure { padding: 8px 8px 0; }
+  figcaption { font-size: 1.5rem; }
+  footer { font-size: .875rem; }
+  dialog { padding-inline: 18px; }
+}
+@media (max-width: 345px) {
+  .my { display: none; }
+  .play { padding-inline: 17px; }
+  h1 { font-size: 3rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  figure { transition: none; }
+}
+
+/* Passport: paper, ink and a little wear. */
+#travel-log { width: min(660px, 94vw); padding: 32px 24px 24px; border: 1px solid #c8bda5; border-left: 9px solid #34483c; border-radius: 3px 8px 8px 3px; background: #f3eddf; }
+#travel-log .passport-kicker { font: 10px/1.4 Arial,sans-serif; letter-spacing: .19em; margin: 0 0 8px; color: #756c5b; }
+#travel-log h2 { font-size: 2rem; }
+#travel-log p { margin-bottom: 12px; }
+.passport-progress { height: 3px; background: #d8cfbc; margin: 0 auto 18px; max-width: 180px; }
+.passport-progress span { display: block; height: 100%; background: #34483c; }
+.stamps { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; text-align: center; margin: 0; padding: 12px 0; border-block: 1px solid #d5cbb7; }
+.stamps li { display: flex; flex-direction: column; gap: 4px; padding: 0; border: 0; min-width: 0; }
+.stamp-space { width: 100%; max-width: 180px; aspect-ratio: 1; display: grid; place-items: center; }
+.stamp-empty { width: 83%; height: 83%; display: grid; align-content: center; border: 1px dashed #bcb29f; color: #817765; font: 10px/1.8 Arial,sans-serif; letter-spacing: .08em; }
+.stamp-seal { display: none; width: 100%; height: auto; transform: rotate(-10deg); mix-blend-mode: multiply; }
+.latvia .stamp-seal { transform: rotate(7deg); }
+.tour .stamp-seal { transform: rotate(-5deg); }
+.visited .stamp-seal { display: block; }
+.visited .stamp-empty { display: none; }
+.stamps small,.visited small { margin: 0; padding: 0; border: 0; background: none; color: #756c5b; font: 11px/1.4 Arial,sans-serif; text-transform: none; letter-spacing: 0; transform: none; }
+.passport-reward { margin-top: 20px; color: #34483c; font: 700 1.4rem Fraunces,Georgia,serif; }
+.passport-reward span { display: block; margin-top: 4px; font: 400 .85rem "DM Sans",sans-serif; }
+@media(max-width:420px) { #travel-log { padding-inline: 12px; } .stamps { gap: 3px; } .stamp-empty { font-size: 8px; } .stamps small { font-size: 9px; } }

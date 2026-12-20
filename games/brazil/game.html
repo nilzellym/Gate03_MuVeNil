@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Brazilian Challenge | Beyond the Numbers</title>
+    <link rel="stylesheet" href="game.css">
+    <script src="../stamp.js"></script>
+    <script src="brazil-quiz.js" defer></script>
+    <link rel="icon" href="../../assets/gate.svg">
+    <link rel="stylesheet" href="../travel.css">
+</head>
+<body>
+    <nav class="travel" aria-label="Game navigation">
+        <a class="home" href="../../index.html"><img src="../../assets/gate.svg" width="36" height="34" alt="">Back to Gate 03</a>
+        <a class="next" href="index.html">Explore Brazil</a>
+    </nav>
+<div class="game-page">
+    <header>
+        <p class="label">BEYOND THE NUMBERS</p>
+        <h1>The Brazilian Challenge</h1>
+        <p class="subtitle">A little knowledge · A new adventure</p>
+    </header>
+    <div class="illustrations" aria-label="Four themes of Brazil">
+        <img src="images/nature.jpg" alt="Brazilian nature">
+        <img src="images/wildlife.jpg" alt="Brazilian wildlife">
+        <img src="images/landmarks.jpg" alt="Brazilian landmarks">
+        <img src="images/culture.jpg" alt="Brazilian culture">
+    </div>
+    <main>
+        <section id="welcomeScreen" class="game-box">
+            <p class="label">YOUR NEXT ADVENTURE</p>
+            <h2>How much have you discovered?</h2>
+            <p>Test your knowledge of the Brazilian discoveries from the first page. Complete the challenge to unlock your mystery prize.</p>
+            <div class="rules"><p>8 questions</p><p>3 lives</p><p>10 points per correct answer</p><p>One answer per question</p></div>
+            <p class="small-note">17 discoveries · 8 questions per adventure. Each new game draws a fresh selection from the first page.</p>
+            <button id="startGame">Start a New Adventure</button>
+        </section>
+        <section id="gameScreen" class="game-box" hidden>
+            <div class="game-status">
+                <div>Lives<strong id="lives">♥ ♥ ♥</strong></div>
+                <div>Question<strong id="questionNumber">1 / 8</strong></div>
+                <div>Score<strong id="score">0</strong></div>
+            </div>
+            <progress id="progressBar" value="0" max="8" aria-label="Questions answered"></progress>
+            <p class="label" id="category"></p>
+            <h2 id="question" tabindex="-1"></h2>
+            <div id="answers"></div>
+            <p id="feedback" aria-live="polite"></p>
+            <button id="nextQuestion" hidden>Next Question</button>
+        </section>
+    </main>
+    <dialog id="resultScreen" aria-labelledby="resultTitle">
+        <p class="label">YOUR BRAZILIAN JOURNEY</p>
+        <h2 id="resultTitle"></h2>
+        <p id="resultMessage"></p>
+        <div id="passport" hidden>
+            <p class="label">BEYOND THE NUMBERS</p>
+            <div class="flag" aria-label="Brazilian flag">🇧🇷</div>
+            <h2>Brazilian Explorer</h2>
+            <p>HONORARY PASSPORT</p>
+            <hr>
+            <p>ADVENTURE COMPLETED</p>
+            <p id="passportScore"></p>
+            <p>✦ ✦ ✦</p>
+        </div>
+        <p id="finalScore"></p>
+        <button id="playAgain">Play Again</button>
+        <a class="return-link" href="index.html">Return to Discover Brazil</a>
+        <a class="return-link" href="../../index.html">Back to Gate 03</a>
+    </dialog>
+    <footer><p class="decoration">✦ ✦ ✦</p><h2>Do Brasil, com amor.</h2><p>From Brazil, with love.</p></footer>
+</div>
+</body>
+</html>

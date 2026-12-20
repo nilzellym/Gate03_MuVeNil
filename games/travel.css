@@ -1,0 +1,59 @@
+@font-face {
+    font-family: Nunito;
+    src: url("../assets/Nunito_700Bold.woff") format("woff");
+    font-weight: 700;
+    font-display: swap;
+}
+.travel {
+    max-width: 1280px;
+    margin: 0 auto 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font: 700 1rem Nunito, sans-serif;
+}
+.travel a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    text-decoration: none;
+    color: #123553;
+    min-height: 44px;
+}
+.travel .next {
+    padding: 6px 18px;
+    background: #fffcf0;
+    border-radius: 40px;
+    box-shadow: 0 3px 0 #12355323;
+}
+.travel a:hover, .all-games:hover { text-decoration: underline; }
+.all-games {
+    display: block;
+    margin: 14px auto 0;
+    color: #f2c65d;
+    font: 700 1rem Nunito, sans-serif;
+}
+@media (max-width: 420px) {
+    .travel { margin-bottom: 12px; }
+    .travel .next { padding-inline: 14px; }
+}
+
+.travel a.home { padding: 0 12px 0 4px; background: #fffcf0; border-radius: 30px; box-shadow: 0 3px 0 #12355323; }
+.travel a:focus-visible { outline: 3px solid #1343a1; outline-offset: 3px; }
+.latvia .travel { margin: 0 auto; padding: 8px 12px; }
+.latvia .travel a { color: #86162c; }
+@media (max-width: 370px) {
+    .travel { font-size: .9rem; }
+    .travel a { gap: 4px; }
+    .travel .next { padding-inline: 8px; }
+}
+
+/* Keep both navigation links readable on narrow screens. */
+.travel { flex-wrap: wrap; gap: 8px; }
+.travel a.home img { width: 28px; height: 28px; }
+@media (max-width: 440px) {
+    .travel { font-size: .9rem; gap: 5px; }
+    .travel a.home { padding: 0 9px 0 5px; }
+    .travel a.home img { width: 22px; height: 22px; }
+    .travel .next { padding-inline: 9px; }
+}
